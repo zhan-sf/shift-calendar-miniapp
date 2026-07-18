@@ -3,7 +3,8 @@
     "pages/calendar/index",
     "pages/index/index",
     "pages/mapping/index",
-    "pages/smart-draft/index"
+    "pages/smart-draft/index",
+    "pages/draft-calendar/index"
   ],
   "window": {
     "backgroundColor": "#F6F6FB",

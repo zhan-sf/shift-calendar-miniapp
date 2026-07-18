@@ -1,7 +1,7 @@
 <view class="page-shell">
   <view class="draft-head">
     <view class="draft-title">生成下个月草稿</view>
-    <view class="draft-subtitle">第一版按上月同星期的班次循环生成。规则文本会随草稿保存，但暂不由 AI 自动执行。</view>
+    <view class="draft-subtitle">参考上月同星期班次顺延，并自动执行值后排下、周一周三白休和禁止连休规则。</view>
   </view>
 
   <view wx:if="{{source}}" class="source surface">

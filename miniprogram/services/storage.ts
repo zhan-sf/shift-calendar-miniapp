@@ -97,6 +97,10 @@ export const loadDraftSchedule = (): ScheduleData | null => {
   }
 };
 
+export const clearDraftSchedule = (): void => {
+  wx.removeStorageSync(DRAFT_KEY);
+};
+
 export const loadCalendarPreference = (): CalendarPreference | null => {
   try {
     return (wx.getStorageSync(CALENDAR_PREFERENCE_KEY) as CalendarPreference) || null;

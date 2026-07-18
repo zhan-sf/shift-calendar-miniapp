@@ -97,10 +97,6 @@
       </view>
     </view>
 
-    <view wx:if="{{schedule.isDraft}}" class="draft-actions">
-      <view class="draft-note">这是自动生成的草稿，请核对后再保存。</view>
-      <button class="save-draft-button" bindtap="saveDraftAsCurrent">确认并保存</button>
-    </view>
   </view>
 
   <view wx:else class="empty-wrap">

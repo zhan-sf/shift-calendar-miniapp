@@ -1,6 +1,13 @@
 import { loadLastSchedule, saveDraftSchedule } from "../../services/storage";
-import type { EmployeeSchedule, ScheduleData } from "../../types/schedule";
+import type { EmployeeSchedule, ScheduleData, ShiftStyle } from "../../types/schedule";
 import { daysInMonth, formatMonth, toDateKey } from "../../utils/date";
+import { shiftStyleIndex } from "../../utils/shift-style";
+
+const FIXED_SHIFT_NAMES = ["白", "值", "下", "休", "白/休"] as const;
+const FIXED_SHIFT_STYLES: ShiftStyle[] = FIXED_SHIFT_NAMES.map((name) => ({
+  name,
+  styleIndex: shiftStyleIndex(name),
+}));
 
 const nextMonth = (year: number, month: number): { year: number; month: number } =>
   month === 12 ? { year: year + 1, month: 1 } : { year, month: month + 1 };
@@ -23,12 +30,27 @@ const generateEmployeeDraft = (
 
   const weekdayIndexes = new Map<number, number>();
   const shifts: Record<string, string> = {};
+  const sourceDateKeys = Object.keys(employee.shifts).sort();
+  let previousShift = sourceDateKeys.length
+    ? employee.shifts[sourceDateKeys[sourceDateKeys.length - 1]]
+    : "";
   for (let day = 1; day <= daysInMonth(targetYear, targetMonth); day += 1) {
     const weekday = new Date(targetYear, targetMonth - 1, day).getDay();
     const candidates = byWeekday.get(weekday) || [];
     if (!candidates.length) continue;
     const index = weekdayIndexes.get(weekday) || 0;
-    shifts[toDateKey(targetYear, targetMonth, day)] = candidates[index % candidates.length];
+    let shift = candidates[index % candidates.length];
+
+    if (previousShift === "值") {
+      shift = "下";
+    } else if (shift === "休" && (weekday === 1 || weekday === 3)) {
+      shift = "白/休";
+    } else if (shift === "休" && previousShift === "休") {
+      shift = "白";
+    }
+
+    shifts[toDateKey(targetYear, targetMonth, day)] = shift;
+    previousShift = shift;
     weekdayIndexes.set(weekday, index + 1);
   }
 
@@ -70,12 +92,13 @@ Page({
       employees: source.employees.map((employee) =>
         generateEmployeeDraft(employee, target.year, target.month),
       ),
+      shiftStyles: FIXED_SHIFT_STYLES,
       isDraft: true,
       draftRules: this.data.rules.trim(),
     };
     saveDraftSchedule(draft);
     getApp<IAppOption>().globalData.draftSchedule = draft;
-    wx.navigateTo({ url: "/pages/calendar/index?draft=1" });
+    wx.navigateTo({ url: "/pages/draft-calendar/index" });
   },
 
   backToImport() {

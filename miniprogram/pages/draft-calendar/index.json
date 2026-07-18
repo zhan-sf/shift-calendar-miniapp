@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "backgroundColor": "#F2F5F2",
+  "enablePullDownRefresh": false,
+  "disableScroll": true
+}

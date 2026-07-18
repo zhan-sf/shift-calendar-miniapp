@@ -1,0 +1,16 @@
+@import "../calendar/index.wxss";
+
+.draft-back {
+  display: flex;
+  min-width: 120rpx;
+  height: 72rpx;
+  align-items: center;
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.save-draft-button[disabled] {
+  background: #9ab9aa;
+  color: #ffffff;
+}

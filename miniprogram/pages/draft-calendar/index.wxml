@@ -1,0 +1,97 @@
+<view class="calendar-page">
+  <view class="hero" style="padding-top: {{statusBarHeight}}px">
+    <view class="nav-row">
+      <view class="draft-back" bindtap="goBack">‹ 返回</view>
+      <view class="brand">智能排班预览</view>
+    </view>
+
+    <view class="month-heading">
+      <view class="year-text">{{schedule ? yearText : "智能排班草稿"}}</view>
+      <view class="month-text">{{schedule ? monthNumber : "暂无草稿"}}</view>
+      <view class="month-subtitle">
+        {{schedule ? "本地草稿 · 保存后才会同步到首页" : "请先生成排班草稿"}}
+      </view>
+    </view>
+
+    <view wx:if="{{schedule}}" class="hero-actions">
+      <picker range="{{employeeNames}}" value="{{selectedEmployeeIndex}}" bindchange="changeEmployee">
+        <view class="hero-action hero-action-primary">{{selectedEmployee.name}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view wx:if="{{schedule}}" class="content">
+    <view class="calendar-card is-editing">
+      <view class="calendar-card-head">
+        <view>
+          <view class="calendar-title">{{monthTitle}}</view>
+          <view class="source-title">{{sourceTitle}}</view>
+        </view>
+        <view class="calendar-person">
+          <view class="calendar-person-name">{{selectedEmployee.name}}</view>
+          <view class="calendar-count">编辑模式</view>
+        </view>
+      </view>
+
+      <view class="weekday-row">
+        <view class="weekday {{index === 0 || index === 6 ? 'weekend' : ''}}" wx:for="{{weekdays}}" wx:key="*this">{{item}}</view>
+      </view>
+      <view class="day-grid {{calendarRowClass}}">
+        <block wx:for="{{calendarCells}}" wx:key="key">
+          <picker
+            wx:if="{{!item.isEmpty}}"
+            class="day-picker"
+            range="{{shiftOptions}}"
+            value="{{item.shiftOptionIndex}}"
+            data-key="{{item.key}}"
+            data-day="{{item.day}}"
+            bindchange="changeDayShift"
+          >
+            <view class="day-cell is-editable {{item.isToday ? 'is-today' : ''}} {{item.isSelected ? 'is-selected' : ''}} {{item.shiftClass}}">
+              <view class="day-number">{{item.day}}</view>
+              <view wx:if="{{item.shift}}" class="shift-name">{{item.shift}}</view>
+              <view wx:else class="shift-name empty-shift">选择</view>
+            </view>
+          </picker>
+          <view wx:else class="day-cell is-empty"></view>
+        </block>
+      </view>
+      <view class="selected-summary">
+        <view>
+          <view class="detail-date">{{selectedDateText}}</view>
+          <view class="detail-person">{{selectedEmployee.name}}</view>
+        </view>
+        <view class="detail-shift">{{selectedShiftText}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{shiftLegend.length}}" class="legend">
+      <view class="legend-title">本月班次</view>
+      <view class="legend-list">
+        <view
+          class="legend-item shift-{{item.styleIndex}}"
+          wx:for="{{shiftLegend}}"
+          wx:key="name"
+        >{{item.name}}</view>
+      </view>
+    </view>
+
+    <view class="draft-actions">
+      <view class="draft-note">调整会自动保存在本机；确认无误后再保存到云端。</view>
+      <button
+        class="save-draft-button"
+        loading="{{saving}}"
+        disabled="{{saving}}"
+        bindtap="saveDraftAsCurrent"
+      >确认并保存</button>
+    </view>
+  </view>
+
+  <view wx:else class="empty-wrap">
+    <view class="empty-card">
+      <view class="empty-title">草稿不存在</view>
+      <view class="empty-description">请返回智能排班页面重新生成草稿。</view>
+      <button class="retry-button" bindtap="goBack">返回生成</button>
+    </view>
+  </view>
+</view>

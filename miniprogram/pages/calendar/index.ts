@@ -1,7 +1,6 @@
 import {
   downloadCloudSchedules,
   loadCalendarPreference,
-  loadDraftSchedule,
   loadLastSchedule,
   loadScheduleHistory,
   mergeScheduleHistory,
@@ -104,12 +103,6 @@ Page({
 
   onShow() {
     const app = getApp<IAppOption>();
-    if (pageQuery.draft === "1") {
-      const draft = app.globalData.draftSchedule || loadDraftSchedule();
-      this.applySchedule(draft, draft ? [draft] : []);
-      return;
-    }
-
     const history = loadScheduleHistory();
     const current = app.globalData.currentSchedule || loadLastSchedule();
     const preference = loadCalendarPreference();
@@ -149,7 +142,7 @@ Page({
   },
 
   async syncFromCloud() {
-    if (this.data.syncingCloud || pageQuery.draft === "1") return;
+    if (this.data.syncingCloud) return;
     this.setData({ syncingCloud: true, cloudSyncError: "" });
     try {
       const preference = loadCalendarPreference();
@@ -323,14 +316,12 @@ Page({
       )}`,
       selectedShiftText: selectedEmployee.shifts[selectedKey] || "暂无班次",
     });
-    if (!schedule.isDraft) {
-      saveCalendarPreference({
-        year: schedule.year,
-        month: schedule.month,
-        employeeId: selectedEmployee.id,
-        employeeName: selectedEmployee.name,
-      });
-    }
+    saveCalendarPreference({
+      year: schedule.year,
+      month: schedule.month,
+      employeeId: selectedEmployee.id,
+      employeeName: selectedEmployee.name,
+    });
   },
 
   changeEmployee(event: WechatMiniprogram.PickerChange) {
@@ -379,7 +370,7 @@ Page({
   },
 
   trackEditTap() {
-    if (this.data.schedule?.isDraft || this.data.savingEdit || this.data.editMode) return;
+    if (this.data.savingEdit || this.data.editMode) return;
     editTapCount += 1;
     if (editTapTimer) clearTimeout(editTapTimer);
     editTapTimer = setTimeout(() => {
@@ -473,27 +464,6 @@ Page({
     adminTapCount = 0;
     if (adminTapTimer) clearTimeout(adminTapTimer);
     wx.navigateTo({ url: "/pages/index/index" });
-  },
-
-  async saveDraftAsCurrent() {
-    const schedule = this.data.schedule;
-    if (!schedule) return;
-    const saved = { ...schedule, isDraft: false, importedAt: Date.now() };
-    saveLastSchedule(saved);
-    getApp<IAppOption>().globalData.currentSchedule = saved;
-    let cloudSaved = true;
-    try {
-      saved.cloudFileId = await uploadMonthlySchedule(saved);
-      saveLastSchedule(saved);
-    } catch {
-      cloudSaved = false;
-    }
-    pageQuery = {};
-    this.applySchedule(saved, loadScheduleHistory());
-    wx.showToast({
-      title: cloudSaved ? "草稿已保存" : "已保存本地，云同步失败",
-      icon: cloudSaved ? "success" : "none",
-    });
   },
 
   onShareAppMessage() {
