@@ -1,0 +1,119 @@
+<view class="calendar-page">
+  <view class="hero" style="padding-top: {{statusBarHeight}}px">
+    <button
+      wx:if="{{schedule}}"
+      class="share-icon-button"
+      style="top: {{statusBarHeight + 48}}px"
+      open-type="share"
+      aria-label="分享排班"
+    >↗</button>
+    <view class="nav-row">
+      <view class="brand">排班日历</view>
+    </view>
+
+    <view class="month-heading" bindtap="handleAdminTap">
+      <view class="year-text">{{schedule ? yearText : "轻松查看每一天"}}</view>
+      <view class="month-text">{{schedule ? monthNumber : "排班日历"}}</view>
+      <view class="month-subtitle">
+        {{schedule ? assignedDays + " 天有排班 · " + schedule.employees.length + " 位成员" : "你的月度排班，会清楚地显示在这里"}}
+      </view>
+    </view>
+
+    <view wx:if="{{schedule}}" class="hero-actions">
+      <picker range="{{monthLabels}}" value="{{selectedMonthIndex}}" bindchange="changeMonth">
+        <view class="hero-action">切换月份</view>
+      </picker>
+      <picker range="{{employeeNames}}" value="{{selectedEmployeeIndex}}" bindchange="changeEmployee">
+        <view class="hero-action hero-action-primary">{{selectedEmployee.name}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view wx:if="{{schedule}}" class="content">
+    <view class="calendar-card {{editMode ? 'is-editing' : ''}}">
+      <view class="calendar-card-head">
+        <view>
+          <view class="calendar-title">{{monthTitle}}</view>
+          <view class="source-title">{{sourceTitle}}</view>
+        </view>
+        <view class="calendar-person">
+          <view class="calendar-person-name">{{selectedEmployee.name}}</view>
+          <view class="calendar-count">{{editMode ? "编辑模式" : "已排 " + assignedDays + " 天"}}</view>
+        </view>
+      </view>
+
+      <view class="weekday-row">
+        <view class="weekday {{index === 0 || index === 6 ? 'weekend' : ''}}" wx:for="{{weekdays}}" wx:key="*this">{{item}}</view>
+      </view>
+      <view class="day-grid {{calendarRowClass}}">
+        <block wx:for="{{calendarCells}}" wx:key="key">
+          <picker
+            wx:if="{{editMode && !item.isEmpty}}"
+            class="day-picker"
+            range="{{shiftOptions}}"
+            value="{{item.shiftOptionIndex}}"
+            data-key="{{item.key}}"
+            data-day="{{item.day}}"
+            bindchange="changeDayShift"
+          >
+            <view class="day-cell is-editable {{item.isToday ? 'is-today' : ''}} {{item.isSelected ? 'is-selected' : ''}} {{item.shiftClass}}">
+              <view class="day-number">{{item.day}}</view>
+              <view wx:if="{{item.shift}}" class="shift-name">{{item.shift}}</view>
+              <view wx:else class="shift-name empty-shift">选择</view>
+            </view>
+          </picker>
+          <view
+            wx:else
+            class="day-cell {{item.isEmpty ? 'is-empty' : ''}} {{item.isToday ? 'is-today' : ''}} {{item.isSelected ? 'is-selected' : ''}} {{item.shiftClass}}"
+            data-key="{{item.key}}"
+            data-day="{{item.day}}"
+            bindtap="selectDay"
+          >
+            <block wx:if="{{!item.isEmpty}}">
+              <view class="day-number">{{item.day}}</view>
+              <view wx:if="{{item.shift}}" class="shift-name">{{item.shift}}</view>
+              <view wx:else class="shift-name empty-shift">—</view>
+            </block>
+          </view>
+        </block>
+      </view>
+      <view class="selected-summary">
+        <view>
+          <view class="detail-date">{{selectedDateText}}</view>
+          <view class="detail-person">{{selectedEmployee.name}}</view>
+        </view>
+        <view class="detail-shift">{{selectedShiftText}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{shiftLegend.length}}" class="legend">
+      <view class="legend-title">本月班次</view>
+      <view class="legend-list">
+        <view
+          class="legend-item shift-{{item.styleIndex}}"
+          wx:for="{{shiftLegend}}"
+          wx:key="name"
+        >{{item.name}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{schedule.isDraft}}" class="draft-actions">
+      <view class="draft-note">这是自动生成的草稿，请核对后再保存。</view>
+      <button class="save-draft-button" bindtap="saveDraftAsCurrent">确认并保存</button>
+    </view>
+  </view>
+
+  <view wx:else class="empty-wrap">
+    <view class="empty-card">
+      <view class="empty-kicker">MONTHLY SCHEDULE</view>
+      <view class="empty-title">{{cloudSyncError ? "无法读取共享排班" : "暂无排班数据"}}</view>
+      <view class="empty-description">
+        {{syncingCloud ? "正在从云端读取最新排班…" : (cloudSyncError || "管理员导入 Excel 后，员工可以按月份和姓名查看每天的班次。")}}
+      </view>
+      <button wx:if="{{cloudSyncError}}" class="retry-button" bindtap="retryCloudSync">重新同步</button>
+      <view class="empty-line"></view>
+      <view class="empty-note">共享数据来自云开发存储</view>
+    </view>
+  </view>
+
+</view>

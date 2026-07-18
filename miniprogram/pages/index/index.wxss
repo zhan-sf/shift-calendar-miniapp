@@ -1,0 +1,159 @@
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 30rpx 4rpx 42rpx;
+}
+
+.hero-mark {
+  position: relative;
+  width: 92rpx;
+  height: 92rpx;
+  flex: none;
+}
+
+.mark-ring {
+  position: absolute;
+  inset: 0;
+  border: 10rpx solid #177452;
+  border-top-color: #72b596;
+  border-radius: 50%;
+}
+
+.mark-day {
+  position: absolute;
+  inset: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #155f45;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-title {
+  font-size: 42rpx;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.hero-subtitle {
+  margin-top: 8rpx;
+  color: #68687a;
+  font-size: 25rpx;
+  line-height: 1.5;
+}
+
+.import-panel {
+  padding: 32rpx;
+}
+
+.import-panel .primary-button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24rpx;
+  line-height: normal;
+  text-align: center;
+}
+
+.import-note {
+  margin: 14rpx 0 30rpx;
+  color: #68687a;
+  font-size: 26rpx;
+  line-height: 1.65;
+}
+
+.privacy-note {
+  margin-top: 18rpx;
+  color: #77778a;
+  font-size: 23rpx;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.recent {
+  margin-top: 42rpx;
+}
+
+.recent-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+}
+
+.recent-time {
+  color: #77778a;
+  font-size: 23rpx;
+}
+
+.recent-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 30rpx;
+}
+
+.recent-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.recent-meta {
+  max-width: 560rpx;
+  margin-top: 8rpx;
+  overflow: hidden;
+  color: #68687a;
+  font-size: 24rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-arrow {
+  margin-left: 16rpx;
+  color: #177452;
+  font-size: 48rpx;
+  line-height: 1;
+}
+
+.future-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24rpx;
+  padding: 28rpx 30rpx;
+  border: 2rpx dashed #b8cec1;
+  border-radius: 16rpx;
+  background: #eaf2ed;
+}
+
+.future-title {
+  color: #155f45;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.future-subtitle {
+  margin-top: 7rpx;
+  color: #68687a;
+  font-size: 23rpx;
+}
+
+.future-tag {
+  flex: none;
+  margin-left: 18rpx;
+  padding: 7rpx 14rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: #177452;
+  font-size: 21rpx;
+  font-weight: 600;
+}

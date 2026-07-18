@@ -1,0 +1,52 @@
+<view class="page-shell">
+  <view class="intro">
+    <view class="intro-title">确认识别结果</view>
+    <view class="intro-text">自动识别把握不足。请选择姓名列、日期行和人员数据起始行。</view>
+  </view>
+
+  <view class="mapping-form surface">
+    <picker range="{{columnOptions}}" range-key="label" value="{{nameColumnIndex}}" bindchange="changeNameColumn">
+      <view class="field">
+        <view class="field-label">姓名列</view>
+        <view class="field-value">{{columnOptions[nameColumnIndex].label}} <text>›</text></view>
+      </view>
+    </picker>
+    <view class="divider"></view>
+    <picker range="{{rowOptions}}" range-key="label" value="{{dateRowIndex}}" bindchange="changeDateRow">
+      <view class="field">
+        <view class="field-label">日期行</view>
+        <view class="field-value">{{rowOptions[dateRowIndex].label}} <text>›</text></view>
+      </view>
+    </picker>
+    <view class="divider"></view>
+    <picker range="{{columnOptions}}" range-key="label" value="{{dateStartColumnIndex}}" bindchange="changeDateStartColumn">
+      <view class="field">
+        <view class="field-label">第一个日期列</view>
+        <view class="field-value">{{columnOptions[dateStartColumnIndex].label}} <text>›</text></view>
+      </view>
+    </picker>
+    <view class="divider"></view>
+    <picker range="{{rowOptions}}" range-key="label" value="{{dataStartRowIndex}}" bindchange="changeDataStartRow">
+      <view class="field">
+        <view class="field-label">人员数据起始行</view>
+        <view class="field-value">{{rowOptions[dataStartRowIndex].label}} <text>›</text></view>
+      </view>
+    </picker>
+  </view>
+
+  <view class="preview-title">数据预览</view>
+  <scroll-view class="preview surface" scroll-x>
+    <view class="preview-table">
+      <view class="preview-row" wx:for="{{previewRows}}" wx:key="rowNumber" wx:for-item="previewRow">
+        <view class="preview-cell row-number">{{previewRow.rowNumber}}</view>
+        <view class="preview-cell" wx:for="{{previewRow.cells}}" wx:key="column" wx:for-item="cell">
+          {{cell.text || "·"}}
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="actions">
+    <button class="primary-button" bindtap="confirmMapping">按此位置导入</button>
+  </view>
+</view>

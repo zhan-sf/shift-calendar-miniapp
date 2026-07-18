@@ -1,0 +1,31 @@
+<view class="page-shell">
+  <view class="draft-head">
+    <view class="draft-title">生成下个月草稿</view>
+    <view class="draft-subtitle">第一版按上月同星期的班次循环生成。规则文本会随草稿保存，但暂不由 AI 自动执行。</view>
+  </view>
+
+  <view wx:if="{{source}}" class="source surface">
+    <view class="source-label">参考排班</view>
+    <view class="source-title">{{source.title}}</view>
+    <view class="source-meta">{{source.employees.length}} 人 · 将生成 {{targetTitle}}</view>
+  </view>
+
+  <view wx:else class="empty surface">
+    <view class="empty-title">还没有可参考的排班</view>
+    <view class="empty-text">先从首页导入一个月的 Excel 排班表。</view>
+    <button class="secondary-button" bindtap="backToImport">返回导入</button>
+  </view>
+
+  <view wx:if="{{source}}" class="rules">
+    <view class="rules-label">管理员规则</view>
+    <textarea
+      class="rules-input"
+      value="{{rules}}"
+      maxlength="1000"
+      placeholder="例如：每人每周至少休 1 天；张医生周三不排夜班。"
+      bindinput="changeRules"
+    ></textarea>
+    <view class="rule-warning">当前版本不会自动理解这些规则，请在预览中人工核对。</view>
+    <button class="primary-button" bindtap="generateDraft">生成并预览草稿</button>
+  </view>
+</view>

@@ -1,0 +1,43 @@
+<view class="page-shell">
+  <view class="hero">
+    <view class="hero-mark">
+      <view class="mark-ring"></view>
+      <view class="mark-day">今</view>
+    </view>
+    <view class="hero-copy">
+      <view class="hero-title">把排班表放进日历</view>
+      <view class="hero-subtitle">从微信聊天选择 Excel，本地解析，无需登录</view>
+    </view>
+  </view>
+
+  <view class="import-panel surface">
+    <view class="section-title">导入排班表</view>
+    <view class="import-note">支持常见的“姓名列 + 横向日期列”。识别不准时可手动指定表格位置。</view>
+    <button class="primary-button" loading="{{importing}}" disabled="{{importing}}" bindtap="chooseExcel">
+      {{importing ? "正在读取…" : "从微信聊天选择 Excel"}}
+    </button>
+    <view class="privacy-note">Excel 仅在本机解析，云存储只保存按月份整理后的 JSON 数据。</view>
+  </view>
+
+  <view wx:if="{{lastSchedule}}" class="recent">
+    <view class="recent-heading">
+      <view class="section-title">最近排班</view>
+      <view class="recent-time">{{lastImportedText}}</view>
+    </view>
+    <view class="recent-row surface" bindtap="openLastSchedule">
+      <view>
+        <view class="recent-title">{{lastSchedule.title}}</view>
+        <view class="recent-meta">{{lastSchedule.employees.length}} 人 · {{lastSchedule.sourceFile}}</view>
+      </view>
+      <view class="recent-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="future-entry" bindtap="openSmartDraft">
+    <view>
+      <view class="future-title">智能排下个月</view>
+      <view class="future-subtitle">按上月同星期班次生成草稿，再人工确认</view>
+    </view>
+    <view class="future-tag">基础版</view>
+  </view>
+</view>

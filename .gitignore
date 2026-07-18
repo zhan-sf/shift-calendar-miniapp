@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# WeChat DevTools generated npm packages
+miniprogram_npm/
+
+# Local WeChat DevTools settings
+project.private.config.json
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

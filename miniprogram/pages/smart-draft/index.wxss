@@ -1,0 +1,79 @@
+.draft-head {
+  padding: 12rpx 4rpx 30rpx;
+}
+
+.draft-title {
+  font-size: 38rpx;
+  font-weight: 650;
+}
+
+.draft-subtitle {
+  margin-top: 12rpx;
+  color: #68687a;
+  font-size: 25rpx;
+  line-height: 1.6;
+}
+
+.source {
+  padding: 28rpx 30rpx;
+}
+
+.source-label,
+.rules-label {
+  color: #77778a;
+  font-size: 23rpx;
+}
+
+.source-title {
+  margin-top: 8rpx;
+  font-size: 31rpx;
+  font-weight: 600;
+}
+
+.source-meta {
+  margin-top: 8rpx;
+  color: #68687a;
+  font-size: 24rpx;
+}
+
+.rules {
+  margin-top: 32rpx;
+}
+
+.rules-label {
+  margin: 0 4rpx 12rpx;
+}
+
+.rules-input {
+  width: 100%;
+  min-height: 240rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background: #ffffff;
+  color: #252536;
+  font-size: 27rpx;
+  line-height: 1.6;
+}
+
+.rule-warning {
+  margin: 14rpx 4rpx 24rpx;
+  color: #8a5310;
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+.empty {
+  padding: 36rpx 30rpx;
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.empty-text {
+  margin: 12rpx 0 28rpx;
+  color: #68687a;
+  font-size: 25rpx;
+}

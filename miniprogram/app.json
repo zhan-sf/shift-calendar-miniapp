@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/calendar/index",
+    "pages/index/index",
+    "pages/mapping/index",
+    "pages/smart-draft/index"
+  ],
+  "window": {
+    "backgroundColor": "#F6F6FB",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "排班日历",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

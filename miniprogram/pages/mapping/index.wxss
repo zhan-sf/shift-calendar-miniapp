@@ -1,0 +1,93 @@
+.intro {
+  padding: 12rpx 4rpx 28rpx;
+}
+
+.intro-title {
+  font-size: 38rpx;
+  font-weight: 650;
+}
+
+.intro-text {
+  margin-top: 10rpx;
+  color: #68687a;
+  font-size: 25rpx;
+  line-height: 1.55;
+}
+
+.mapping-form {
+  padding: 0 28rpx;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 92rpx;
+}
+
+.field-label {
+  color: #343445;
+}
+
+.field-value {
+  max-width: 410rpx;
+  overflow: hidden;
+  color: #4f46a8;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field-value text {
+  margin-left: 10rpx;
+  font-size: 36rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background: #ececf2;
+}
+
+.preview-title {
+  margin: 36rpx 4rpx 16rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.preview {
+  width: 100%;
+  padding: 16rpx;
+}
+
+.preview-table {
+  width: max-content;
+  min-width: 100%;
+}
+
+.preview-row {
+  display: flex;
+}
+
+.preview-cell {
+  width: 150rpx;
+  min-height: 64rpx;
+  padding: 14rpx 10rpx;
+  overflow: hidden;
+  border-right: 1rpx solid #ececf2;
+  border-bottom: 1rpx solid #ececf2;
+  color: #4d4d60;
+  font-size: 22rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-number {
+  width: 60rpx;
+  background: #f0f0f8;
+  color: #77778a;
+  text-align: center;
+}
+
+.actions {
+  margin-top: 28rpx;
+}
